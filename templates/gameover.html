@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game over</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if won %}
+        <h1>You did it! All {{ sequence|length }} words. You win!</h1>
+    {% elif too_slow %}
+        <h1>Time's up!</h1>
+        <p class="answer-list"><b>The list was:</b> {{ sequence|join(" ") }}</p>
+        <p>You survived {{ survived }} rounds.</p>
+    {% else %}
+        <h1>Wrong!</h1>
+        <p class="answer-list"><b>The list was:</b> {{ sequence|join(" ") }}</p>
+        <p>You survived {{ survived }} rounds.</p>
+    {% endif %}
+
+    <a href="/" class="btn">Play again</a>
+</body>
+</html>

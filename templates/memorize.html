@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memorize!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Round {{ sequence|length }}</h1>
+    <p>Memorize:</p>
+    <p class="word-list">{{ sequence|join(" ") }}</p>
+    <p class="memorize-timer"><span id="timer">{{ seconds }}</span></p>
+    <form method="post" action="/begin-recall" id="memorize-form"></form>
+
+    <button id="pause-btn" type="button">Pause</button>
+    <div id="pause-overlay">
+        <button id="resume-btn" type="button">Resume</button>
+    </div>
+
+    <script>
+        let paused = false;
+        let timeLeft = {{ seconds }};
+        const timer = document.getElementById("timer");
+        const countdown = setInterval(() => {
+            if (paused) return;
+            timeLeft -= 0.5;
+            timer.textContent = Math.ceil(timeLeft);
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                document.getElementById("memorize-form").submit();
+            }
+        }, 500);
+
+        document.getElementById("pause-btn").addEventListener("click", () => {
+            paused = true;
+            document.getElementById("pause-overlay").classList.add("active");
+            fetch("/pause", { method: "POST" });
+        });
+        document.getElementById("resume-btn").addEventListener("click", () => {
+            paused = false;
+            document.getElementById("pause-overlay").classList.remove("active");
+            fetch("/resume", { method: "POST" });
+        });
+    </script>
+</body>
+</html>

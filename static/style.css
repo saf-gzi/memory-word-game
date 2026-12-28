@@ -1,0 +1,116 @@
+/* general */
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+    background: #f7f7f7;
+    color: #222;
+}
+
+h1 { font-size: 2rem; }
+
+form { margin-top: 2em; }
+
+button, .btn {
+    font-size: 1.1rem;
+    padding: 10px 24px;
+    margin: 25px auto 0;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+}
+.btn { margin-top: 2em; width: 100px; }
+
+.word-list {
+    font-size: 1.6rem;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.memorize-timer {
+    font-size: 1.1rem;
+    color: #a9a9a9;
+    margin-top: 24px;
+}
+
+#pause-btn {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    margin: 0;
+}
+
+#pause-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+#pause-overlay.active { display: flex; }
+
+.answer-list { font-size: 1.3rem; }
+
+/* home page */
+.field { margin: 14px 0; }
+.field label {
+    display: block;
+    margin-top: 1em;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+select {
+    font-size: 1.1rem;
+    padding: 8px;
+    margin: 8px;
+    width: 340px;
+    max-width: 100%;
+}
+
+/* easy mode */
+input[type="text"] {
+    font-size: 1.1rem;
+    padding: 10px;
+    margin: 4px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+form input[type="text"] {
+    display: block;
+    margin: 8px auto;
+    width: 260px;
+    max-width: 100%;
+}
+
+/* hard mode */
+.hard-input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1.2rem;
+    font-family: inherit;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    resize: none;
+}
+
+.timer {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+.timer.urgent { color: #d32f2f; }
+
+/* freestyle mode */
+.error { color: #d32f2f; font-weight: bold; }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memory Word Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Memory Word Game</h1>
+    <p>Memorize the growing list. How far can you get?</p>
+    <form method="post" action="/start"> <!-- when button is pressed, find function "start" and use "post" command -->
+        <div class="field">
+            <label>Pick a mode:</label>
+            <select name="mode">
+                <option value="easy">Easy</option>
+                <option value="hard">Hard</option>
+                <option value="freestyle">Freestyle</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Pick a category:</label>
+            <select name="category">
+                <option value="animals">Animals</option>
+                <option value="fruits">Fruits</option>
+                <option value="colors">Colors</option>
+            </select>
+        </div>
+
+        <p>Easy: program picks the words, one box per word.<br>
+           Hard: 10 seconds to type the list back, no word count shown.<br>
+           Freestyle: you pick a new word each round, must fit the category.</p>
+
+        <button type="submit">Start game</button>
+    </form>
+</body>
+</html>
