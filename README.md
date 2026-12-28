@@ -1,6 +1,7 @@
 # Memory Word Game
 
 A word list that keeps growing. Memorize it, type it back, survive to 30.
+Link to game: https://memory-word-game.onrender.com/
 
 ## How to play
 
